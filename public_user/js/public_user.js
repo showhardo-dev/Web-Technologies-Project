@@ -911,3 +911,40 @@ function donationVal(){
         return false;
     }
 }
+
+function loadHomeData(){
+
+    let animalCount =
+        document.getElementById("animalCount");
+
+    let adoptionCount =
+        document.getElementById("adoptionCount");
+
+    let supportCount =
+        document.getElementById("supportCount");
+
+
+    if(animalCount != null)
+    {
+        animalCount.innerHTML = "6";
+    }
+
+
+    if(adoptionCount != null)
+    {
+        adoptionCount.innerHTML = "24";
+    }
+
+
+    if(supportCount != null)
+    {
+        supportCount.innerHTML = "50+";
+    }
+}
+
+
+window.onload = function(){
+
+    loadHomeData();
+
+};
