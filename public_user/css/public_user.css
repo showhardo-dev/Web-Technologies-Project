@@ -759,3 +759,8 @@ body {
     }
 
 }
+/* New history and search controls */
+.history-item { padding: 14px; margin: 12px 0; border: 1px solid #ccc; border-radius: 8px; overflow-wrap: anywhere; }
+.history-item form { display:inline-block; margin:8px; }
+#animal-search { padding:16px; margin-bottom:20px; }
+.main-nav { flex-wrap:wrap; }

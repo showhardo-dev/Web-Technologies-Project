@@ -305,8 +305,7 @@ function myVal(){
         donationValid == true
     )
     {
-        document.getElementById("successMessage").innerHTML =
-            "Registration Successful!";
+        // Success is shown only after PHP saves the record.
 
         return true;
     }
@@ -638,8 +637,7 @@ function adoptionVal(){
         reasonValid == true
     )
     {
-        document.getElementById("adoptionSuccessMessage").innerHTML =
-            "Adoption Request Submitted Successfully!";
+        // Success is shown only after PHP saves the record.
 
         return true;
     }
@@ -911,40 +909,3 @@ function donationVal(){
         return false;
     }
 }
-
-function loadHomeData(){
-
-    let animalCount =
-        document.getElementById("animalCount");
-
-    let adoptionCount =
-        document.getElementById("adoptionCount");
-
-    let supportCount =
-        document.getElementById("supportCount");
-
-
-    if(animalCount != null)
-    {
-        animalCount.innerHTML = "6";
-    }
-
-
-    if(adoptionCount != null)
-    {
-        adoptionCount.innerHTML = "24";
-    }
-
-
-    if(supportCount != null)
-    {
-        supportCount.innerHTML = "50+";
-    }
-}
-
-
-window.onload = function(){
-
-    loadHomeData();
-
-};
