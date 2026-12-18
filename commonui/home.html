@@ -1,180 +1,71 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Animal Shelter Management System</title>
+    <link rel="stylesheet" href="css/home.css">
+    <script src="js/home.js" defer></script>
 </head>
+<body>
 
-<body bgcolor="#F0F7F4">
+    <header>
+        <h1>Animal Shelter Management System</h1>
+        <p>Saving Animals, Supporting Life</p>
+    </header>
 
-<center>
-<table width="92%" cellpadding="15" bgcolor="white">
+    <nav>
+        
+        <a href="../Admin/animal_records.html">Admin</a>
+        <a href="../staff/dashboard.html">Staff</a>
+        <a href="../volunteer/index.html">Volunteer</a>
+        <a href="../public_user/views/home.php">Donor / Adopter</a>
+    </nav>
 
-    <!-- HEADER -->
-    <tr>
-        <td align="center" bgcolor="#245B4A">
-            <h1><font color="white">
-                Animal Shelter Management System
-            </font></h1>
+    <section class="welcome">
+        <h2>Welcome to Our Animal Shelter</h2>
+        <p>Every animal deserves care, protection and a loving home.</p>
+        <p>Our system helps manage animal rescue, care, adoption and donations.</p>
+        <button id="learnBtn">Learn More</button>
+    </section>
 
-            <h3><font color="white">
-                Saving Animals, Supporting Life
-            </font></h3>
+    <section class="services" id="services">
+        <h2>Our Services</h2>
 
-            <p>
-                <font color="white">
-                    <a href="index.html"><font color="white">Home</font></a>
-                    &nbsp;&nbsp; | &nbsp;&nbsp;
-                    <a href="login.html"><font color="white">Login</font></a>
-                </font>
-            </p>
-        </td>
-    </tr>
+        <div class="service-container">
 
-    <!-- WELCOME -->
-    <tr>
-        <td align="center">
-            <h2>Welcome to Our Animal Shelter</h2>
+            <div class="service">
+                <h3>Animal Rescue</h3>
+                <p>Rescue homeless and injured animals.</p>
+            </div>
 
-            <p>
-                A system dedicated to managing rescued animals,
-                shelter operations, adoptions and donations.
-            </p>
+            <div class="service">
+                <h3>Animal Care</h3>
+                <p>Provide food, shelter and medical care.</p>
+            </div>
 
-            <p>
-                Our goal is to provide better care and a safer
-                future for every rescued animal.
-            </p>
+            <div class="service">
+                <h3>Adoption</h3>
+                <p>Help animals find loving families.</p>
+            </div>
 
-            <p>
-                <a href="login.html">Access Your Account</a>
-            </p>
-        </td>
-    </tr>
+            <div class="service">
+                <h3>Donation</h3>
+                <p>Support animals through donations.</p>
+            </div>
 
-    <!-- USER CATEGORIES -->
-    <tr>
-        <td align="center" bgcolor="#E1F0E8">
-            <h2>Our User Categories</h2>
-            <p>
-                Different users work together to keep the shelter running.
-            </p>
-        </td>
-    </tr>
+        </div>
+    </section>
 
-    <tr>
-        <td>
-            <table width="100%" cellpadding="12">
-                <tr>
-                    <td width="50%" align="center" bgcolor="#F0F7F4">
-                        <h3>Admin</h3>
-                        <p>Manage user accounts, animal records,
-                        system information and reports.</p>
-                    </td>
+    <section class="about">
+        <h2>About Us</h2>
+        <p>Our mission is to protect animals and provide them with a safe and better future through rescue, care and adoption.</p>
+    </section>
 
-                    <td width="50%" align="center" bgcolor="#F0F7F4">
-                        <h3>Staff / Shelter Manager</h3>
-                        <p>Manage animal care, daily operations,
-                        adoption requests and inventory.</p>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td width="50%" align="center" bgcolor="#F0F7F4">
-                        <h3>Volunteer / Vet / Rescuer</h3>
-                        <p>Handle rescue activities, assigned tasks,
-                        schedules and relevant health records.</p>
-                    </td>
-
-                    <td width="10%" align="center" bgcolor="#F0F7F4">
-                        <h3>Donor / Adopter</h3>
-                        <p>Browse animals, request adoption
-                        and support the shelter through donations.</p>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
-
-    <!-- SERVICES -->
-    <tr>
-        <td align="center">
-            <h2>Our Services</h2>
-            <p>Explore the main activities supported by our system.</p>
-
-            <table width="100%" cellpadding="10">
-                <tr>
-                    <td align="center">
-                        <h3>Animal Rescue</h3>
-                        <p>Manage rescued animals.</p>
-                    </td>
-                    <td align="center">
-                        <h3>Animal Care</h3>
-                        <p>Record care activities.</p>
-                    </td>
-                    <td align="center">
-                        <h3>Adoption</h3>
-                        <p>Manage adoption requests.</p>
-                    </td>
-                </tr>
-<td align="center">
-                        <h3>Animal Rescue</h3>
-                        <p>Manage rescued animals.</p>
-                    </td>
-                <tr>
-                    <td align="center">
-                        <h3>Donations</h3>
-                        <p>Support shelter activities.</p>
-                    </td>
-                    <td align="center">
-                        <h3>Inventory</h3>
-                        <p>Manage food and supplies.</p>
-                    </td>
-                    <td align="center">
-                        <h3>Reports</h3>
-                        <p>Review shelter information.</p>
-                    </td>
-                    <td align="center">
-                        <h3>Reports</h3>
-                        <p>Review shelter information.</p>
-                    </td>
-                </tr>
-                 <td align="center">
-                        <h3>Reports</h3>
-                        <p>Review shelter information.</p>
-                    </td>
-            </table>
-        </td>
-    </tr>
-
-    <!-- CALL TO ACTION -->
-    <tr>
-        <td align="center" bgcolor="#E1F0E8">
-            <h2>Join Us in Making a Difference</h2>
-            <p>Log in to access the features available for your role.</p>
-            <p><a href="login.html">Go to Login Page</a></p>
-        </td>
-    </tr>
-     <tr>
-        <td align="center">
-            <h2>Our Services</h2>
-            <p>Explore the main activities supported by our system.</p>
-
-            <table width="100%" cellpadding="10">
-                <tr>
-
-    <!-- FOOTER -->
-    <tr>
-        <td align="center" bgcolor="#245B4A">
-            <font color="white">
-                Animal Shelter Management System
-                <br>
-                Caring for Animals, Building Hope
-            </font>
-        </td>
-    </tr>
-
-</table>
-</center>
+    <footer>
+        <p>&copy; 2026 Animal Shelter Management System. All Rights Reserved.</p>
+    </footer>
 
 </body>
 </html>

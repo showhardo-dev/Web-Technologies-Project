@@ -1,4 +1,10 @@
-<?php require_once __DIR__."/../controllers/common.php"; [$model,$conn]=database(); $stats=$model->getStats($conn); $model->closeConn($conn); ?>
+<?php
+require_once __DIR__ . "/../controllers/common.php";
+[$model, $conn] = database();
+$stats = $model->getStats($conn);
+$model->closeConn($conn);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,7 +12,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Animal Shelter Management System</title>
-
     <link rel="stylesheet" href="../css/public_user.css">
 </head>
 
@@ -19,38 +24,45 @@
             <h2>Find a Friend. Save a Life.</h2>
         </header>
 
-
         <nav class="main-nav">
 
-            <a href="home.php" class="active">Home</a>
+            <a href="../../commonui/home.html?v=3">Home</a>
 
-            <a href="available_animals.php">
-                Available Animals
-            </a>
+            <a href="available_animals.php">Available Animals</a>
 
-            <a href="adoption_request.php">
-                Adoption Request
-            </a>
+            <a href="adoption_request.php">Adoption Request</a>
 
-            <a href="donation.php">
-                Donation
-            </a>
+            <a href="donation.php">Donation</a>
 
-            <a href="registration.php">
-                Registration
-            </a>
+            <a href="registration.php">Registration</a>
 
-        <a href="../../commonui/home.html">Common Home</a>
-<?php if (userId()): ?><span>Welcome, <?= e($_SESSION['public_user_name']) ?></span><form method="post" action="../controllers/logout.php"><input type="hidden" name="csrf" value="<?= e(csrf()) ?>"><button class="btn secondary-btn">Logout</button></form><?php else: ?><a href="login.php">Login</a><?php endif; ?></nav>
+            <?php if (userId()): ?>
 
+                <span>
+                    Welcome, <?= e($_SESSION['public_user_name']) ?>
+                </span>
+
+                <form method="post" action="../controllers/logout.php">
+
+                    <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
+
+                    <button class="btn secondary-btn">Logout</button>
+
+                </form>
+
+            <?php else: ?>
+
+                <a href="login.php">Login</a>
+
+            <?php endif; ?>
+
+        </nav>
 
         <section class="home-hero">
 
             <div class="home-hero-content">
 
-                <h2>
-                    Give an Animal a Loving Home
-                </h2>
+                <h2>Give an Animal a Loving Home</h2>
 
                 <p>
                     Browse animals waiting for adoption,
@@ -76,13 +88,11 @@
 
         </section>
 
-
         <section class="home-section">
 
             <h2>What You Can Do</h2>
 
             <div class="home-card-container">
-
 
                 <div class="home-card">
 
@@ -100,7 +110,6 @@
 
                 </div>
 
-
                 <div class="home-card">
 
                     <h3>Adopt a Pet</h3>
@@ -116,7 +125,6 @@
                     </a>
 
                 </div>
-
 
                 <div class="home-card">
 
@@ -138,7 +146,6 @@
 
         </section>
 
-
         <section class="home-stats">
 
             <div class="stat-box">
@@ -158,7 +165,6 @@
 
         </section>
 
-
         <section class="home-message">
 
             <h2>Every Animal Deserves a Second Chance</h2>
@@ -170,13 +176,11 @@
 
         </section>
 
-
         <footer class="page-footer">
             <p>Animal Shelter Management System</p>
         </footer>
 
     </div>
-
 
     <script src="../js/public_user.js"></script>
 
