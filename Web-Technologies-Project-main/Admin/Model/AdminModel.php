@@ -1,5 +1,4 @@
 <?php
-// Admin/Model/AdminModel.php
 
 class AdminModel
 {

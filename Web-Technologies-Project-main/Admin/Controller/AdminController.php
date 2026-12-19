@@ -1,5 +1,5 @@
 <?php
-// Admin/Controller/AdminController.php
+
 require_once __DIR__ . "/../Model/AdminModel.php";
 
 class AdminController
