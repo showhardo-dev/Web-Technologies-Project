@@ -25,6 +25,7 @@ extract($controller->handleViewReports());
         </header>
 
         <nav class="main-nav">
+            <a href="../commonui/home.html">Home</a>
             <a href="manage_user.php">Manage Users</a>
             <a href="animal_records.php">Animal Records</a>
             <a href="view_reports.php" class="active">View Reports</a>
@@ -78,10 +79,10 @@ extract($controller->handleViewReports());
             </section>
 
             <section class="summary-grid">
-                <div class="summary-card blue-card"><span>Total Animals</span><strong>25</strong></div>
-                <div class="summary-card green-card"><span>Adopted</span><strong>12</strong></div>
-                <div class="summary-card orange-card"><span>Under Treatment</span><strong>5</strong></div>
-                <div class="summary-card red-card"><span>Not Adopted</span><strong>8</strong></div>
+                <div class="summary-card blue-card"><span>Total Animals</span><strong><?= $summary['total'] ?></strong></div>
+                <div class="summary-card green-card"><span>Adopted</span><strong><?= $summary['adopted'] ?></strong></div>
+                <div class="summary-card orange-card"><span>Under Treatment</span><strong><?= $summary['treatment'] ?></strong></div>
+                <div class="summary-card red-card"><span>Not Adopted</span><strong><?= $summary['available'] ?></strong></div>
             </section>
 
             <section class="section-box">
@@ -91,12 +92,13 @@ extract($controller->handleViewReports());
                         <thead>
                             <tr><th>Report ID</th><th>Report Type</th><th>Total Count</th><th>Generated On</th><th>Actions</th></tr>
                         </thead>
-                        <tbody></tbody>
+                        <tbody id="report-tbody"></tbody>
                     </table>
                 </div>
             </section>
         </main>
         <footer class="page-footer">Animal Shelter Management System — Admin Panel</footer>
     </div>
+    <script src="js/admin.js"></script>
 </body>
 </html>
