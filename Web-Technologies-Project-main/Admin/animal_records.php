@@ -24,6 +24,7 @@ extract($controller->handleAnimalRecords());
         </header>
 
         <nav class="main-nav">
+            <a href="../commonui/home.html">Home</a>
             <a href="manage_user.php">Manage Users</a>
             <a href="animal_records.php" class="active">Animal Records</a>
             <a href="view_reports.php">View Reports</a>
@@ -39,6 +40,7 @@ extract($controller->handleAnimalRecords());
                 <?php endif; ?>
 
                 <form method="POST" action="">
+                    <input type="hidden" id="edit_id" name="edit_id" value="<?= htmlspecialchars($editId) ?>">
                     <div class="form-grid">
                         <div class="form-group">
                             <label for="animalid">Animal ID:</label>
@@ -145,12 +147,13 @@ extract($controller->handleAnimalRecords());
                                 <th>Gender</th><th>Age</th><th>Date Arrived</th><th>Health Status</th><th>Actions</th>
                             </tr>
                         </thead>
-                        <tbody></tbody>
+                        <tbody id="animal-tbody"></tbody>
                     </table>
                 </div>
             </section>
         </main>
         <footer class="page-footer">Animal Shelter Management System — Admin Panel</footer>
     </div>
+    <script src="js/admin.js"></script>
 </body>
 </html>
