@@ -1,0 +1,108 @@
+/* Shared by every Volunteer page: navigation, messages and record tables. */
+
+/* ---------- Navigation ---------- */
+.navbar {
+    text-align: center;
+}
+
+.navbar a {
+    color: #2e7d32;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 12px;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+.navbar span {
+    margin: 0 12px;
+}
+
+.navbar form {
+    display: inline;
+}
+
+.navbar button,
+.search-form button,
+.delete-form button {
+    padding: 6px 14px;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ---------- Form messages ---------- */
+input[readonly] {
+    background-color: #dcdcdc;
+}
+
+.error-msg {
+    display: block;
+    color: #c62828;
+    font-size: 13px;
+    margin-top: 4px;
+    max-width: 260px;
+}
+
+.success-msg,
+.form-error {
+    display: inline-block;
+    border: 2px solid #2e7d32;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-weight: bold;
+}
+
+.success-msg {
+    color: #1b5e20;
+    background-color: #c8e6c9;
+}
+
+.form-error {
+    color: #c62828;
+    background-color: #ffebee;
+    border-color: #c62828;
+}
+
+/* ---------- Search and record table ---------- */
+.search-form {
+    text-align: center;
+}
+
+.table-box {
+    overflow-x: auto;
+}
+
+.record-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+.record-table th,
+.record-table td {
+    border: 1px solid #81c784;
+    padding: 8px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.record-table th {
+    background-color: #2e7d32;
+    color: white;
+    overflow-wrap: normal;
+}
+
+.record-table a {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.delete-form {
+    display: inline;
+}
+
+.delete-form button {
+    background-color: #c62828;
+}

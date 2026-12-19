@@ -1,62 +1,50 @@
 // Login form - validation (messages shown with innerHTML only)
 
-const form = document.querySelector("form");
+const form = document.getElementById("loginForm");
+const message = document.getElementById("form_message");
 
-// Use our own messages instead of the browser's default "required" popups
-form.noValidate = true;
+// Show an error under a field (the span id is the field id + "_error")
+function setError(id, text) {
+    document.getElementById(id + "_error").innerHTML = text;
+}
 
-// A box under the form where all messages are shown
-const messageBox = document.createElement("div");
-messageBox.style.textAlign = "center";
-form.after(messageBox);
-
-// Regular expression for email format
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-// Check the inputs and return a list of error messages
+// Check the inputs. Returns true only if there are no errors.
 function validateLogin() {
-    const errors = [];
+    let valid = true;
+
+    setError("loginid", "");
+    setError("password", "");
+    message.innerHTML = "";
 
     const loginId = document.getElementById("loginid").value.trim();
     const password = document.getElementById("password").value;
-    const category = document.getElementById("category"); // only checked if the page has it
 
-    // Volunteer ID / Email
+    // Volunteer ID
     if (loginId === "") {
-        errors.push("Volunteer ID or email cannot be empty");
-    } else if (loginId.includes("@") && !emailPattern.test(loginId)) {
-        errors.push("Enter a valid email address");
+        setError("loginid", "Volunteer ID cannot be empty");
+        valid = false;
+    } else if (!/^V[0-9]{3,9}$/i.test(loginId)) {
+        setError("loginid", "Enter a valid Volunteer ID, like V001");
+        valid = false;
     }
 
     // Password
     if (password === "") {
-        errors.push("Password cannot be empty");
+        setError("password", "Password cannot be empty");
+        valid = false;
     } else if (password.length < 6) {
-        errors.push("Password must contain at least 6 characters");
+        setError("password", "Password must contain at least 6 characters");
+        valid = false;
     }
 
-    // User category
-    if (category !== null && category.value === "") {
-        errors.push("Please select a user category");
-    }
-
-    return errors;
+    return valid;
 }
 
-// Submit event: stop the form if there is any error
+// Submit event: stop the form ONLY if there is an error.
+// If everything is valid, the form is sent to PHP, which validates again.
 form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    const errors = validateLogin();
-
-    if (errors.length === 0) {
-        messageBox.innerHTML = "<p style='color:#1b5e20; font-weight:bold'>Login Successful!</p>";
-    } else {
-        messageBox.innerHTML = "<p style='color:#c62828; font-weight:bold'>" + errors.join("<br>") + "</p>";
+    if (!validateLogin()) {
+        event.preventDefault();
+        message.innerHTML = "<p class='form-error'>JS validation (browser-side): please correct the errors above and try again.</p>";
     }
-});
-
-// Change event: remove the old message when the user edits a field
-form.addEventListener("change", function () {
-    messageBox.innerHTML = "";
 });
